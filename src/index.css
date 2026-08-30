@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", serif;
+  --font-script: "Caveat", "Segoe Script", cursive;
+
+  --color-primary-teal: #075B63;
+  --color-deep-teal: #064A51;
+  --color-soft-teal: #DCEFF0;
+  --color-light-aqua: #EEF7F7;
+  --color-off-white: #FAFCFC;
+  --color-pure-white: #FFFFFF;
+  --color-dark-charcoal: #263638;
+  --color-muted-gray: #6B7C7E;
+  --color-accent-gold: #C9A86A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-off-white font-sans text-dark-charcoal antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-primary-teal);
+    color: var(--color-pure-white);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-off-white);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-soft-teal);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-gray);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.animate-drift {
+  animation: drift 7s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: drift 11s ease-in-out infinite;
+}
+
+@keyframes spin-slower {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slower {
+  animation: spin-slower 18s linear infinite;
+}
